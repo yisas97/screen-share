@@ -1,0 +1,184 @@
+# ==================================
+# SCREEN SHARE APP - .gitignore
+# ==================================
+
+# ===== BACKEND (Python/FastAPI) =====
+
+# Python cache
+backend/__pycache__/
+backend/*.py[cod]
+backend/*$py.class
+backend/.pyc
+
+# Virtual environment
+backend/venv/
+backend/env/
+backend/.env
+backend/.venv
+
+# Environment variables
+backend/.env.local
+backend/.env.production
+backend/.env.development
+
+# IDE files
+backend/.idea/
+backend/.vscode/
+backend/*.swp
+backend/*.swo
+
+# Logs
+backend/*.log
+backend/logs/
+
+# Database files (if any)
+backend/*.db
+backend/*.sqlite
+backend/*.sqlite3
+
+# OS generated files
+backend/.DS_Store
+backend/Thumbs.db
+
+# ===== FRONTEND (Angular/Node.js) =====
+
+# Dependencies
+frontend/node_modules/
+frontend/screen-share-frontend/node_modules/
+frontend/*/node_modules/
+
+# Build outputs
+frontend/screen-share-frontend/dist/
+frontend/screen-share-frontend/tmp/
+frontend/screen-share-frontend/out-tsc/
+frontend/screen-share-frontend/build/
+
+# Angular specific
+frontend/screen-share-frontend/.angular/
+frontend/screen-share-frontend/.angular/cache/
+
+# IDEs and editors
+frontend/.idea/
+frontend/.vscode/
+frontend/screen-share-frontend/.idea/
+frontend/screen-share-frontend/.vscode/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/screen-share-frontend/npm-debug.log*
+frontend/screen-share-frontend/yarn-debug.log*
+frontend/screen-share-frontend/yarn-error.log*
+
+# Runtime data
+frontend/pids
+frontend/*.pid
+frontend/*.seed
+frontend/*.pid.lock
+
+# Coverage directory used by tools like istanbul
+frontend/coverage/
+frontend/screen-share-frontend/coverage/
+
+# nyc test coverage
+frontend/.nyc_output
+
+# Grunt intermediate storage
+frontend/.grunt
+
+# Bower dependency directory
+frontend/bower_components
+
+# node-waf configuration
+frontend/.lock-wscript
+
+# Compiled binary addons
+frontend/build/Release
+
+# Dependency directories
+frontend/jspm_packages/
+
+# TypeScript cache
+frontend/*.tsbuildinfo
+frontend/screen-share-frontend/*.tsbuildinfo
+
+# Optional npm cache directory
+frontend/.npm
+
+# Optional eslint cache
+frontend/.eslintcache
+
+# Optional REPL history
+frontend/.node_repl_history
+
+# Output of 'npm pack'
+frontend/*.tgz
+
+# Yarn Integrity file
+frontend/.yarn-integrity
+
+# dotenv environment variables file
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# ===== GLOBAL PROJECT FILES =====
+
+# Git
+.git/
+
+# System Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+
+# ===== ADDITIONAL EXCLUSIONS =====
+
+# Ignore compiled TypeScript files outside of dist/
+*.js.map
+
+# Ignore any SSL certificates
+*.pem
+*.key
+*.crt
+*.cert
+
+# Ignore any secret or configuration files with sensitive data
+*secret*
+*config.local*
+*private*
+
+# Ignore test output
+test-results/
+junit.xml
+
+# Ignore any documentation build output
+docs/build/

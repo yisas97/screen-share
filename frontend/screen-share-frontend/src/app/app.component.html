@@ -1,0 +1,145 @@
+<div class="container">
+  <div *ngIf="!roomData" class="home-screen">
+    <h1>🖥️ Compartir Pantalla</h1>
+
+    <div class="actions">
+      <div class="action-card">
+        <h3>✨ Crear Sala</h3>
+        <input
+          [(ngModel)]="userName"
+          placeholder="Tu nombre"
+          class="input"
+          (keyup.enter)="createRoom()">
+        <button
+          (click)="createRoom()"
+          [disabled]="!userName.trim()"
+          class="btn-primary">
+          Crear Sala
+        </button>
+      </div>
+
+      <div class="action-card">
+        <h3>🚪 Unirse a Sala</h3>
+        <input
+          [(ngModel)]="userName"
+          placeholder="Tu nombre"
+          class="input">
+        <input
+          [(ngModel)]="roomCodeInput"
+          placeholder="Código de sala (6 dígitos)"
+          maxlength="6"
+          class="input"
+          (keyup.enter)="joinRoom()">
+        <button
+          (click)="joinRoom()"
+          [disabled]="!userName.trim() || !roomCodeInput.trim()"
+          class="btn-secondary">
+          Unirse
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="roomData" class="room-screen">
+    <div class="room-header">
+      <div class="room-info">
+        <h2>📋 Sala: <span class="room-code">{{roomData.room_code}}</span></h2>
+        <div class="participants">
+          <span>👥 {{participantCount}} participantes</span>
+          <span *ngIf="roomData.is_creator" class="creator-badge">👑 Anfitrión</span>
+        </div>
+      </div>
+      <button (click)="leaveRoom()" class="btn-danger">🚪 Salir</button>
+    </div>
+
+    <div class="main-content">
+      <div class="video-area">
+        <div *ngIf="!isScreenSharing && !remoteScreenSharing" class="no-screen">
+          <div class="no-screen-content">
+            <h3>📺 No hay pantalla compartida</h3>
+            <p>Cualquier participante puede compartir su pantalla</p>
+            <button
+              (click)="startScreenShare()"
+              class="btn-primary btn-large">
+              🖥️ Compartir Mi Pantalla
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="isScreenSharing" class="screen-sharing">
+          <div class="screen-header">
+            <p><strong>📡 Compartiendo tu pantalla...</strong></p>
+            <button (click)="stopScreenShare()" class="btn-danger">
+              ⏹️ Dejar de Compartir
+            </button>
+          </div>
+          <video #localVideo autoplay muted class="screen-video"></video>
+        </div>
+
+        <div *ngIf="remoteScreenSharing && !isScreenSharing" class="viewing-screen">
+          <div class="screen-header">
+            <p><strong>👀 Viendo pantalla compartida</strong></p>
+            <div class="audio-controls">
+              <label>🔊 Volumen:</label>
+              <input type="range" min="0" max="1" step="0.1" value="0.8"
+                     (input)="adjustVolume($event)" class="volume-slider">
+              <button (click)="toggleMute()" class="btn-mute"
+                      [class.muted]="isMuted">
+                {{isMuted ? '🔇' : '🔊'}}
+              </button>
+            </div>
+          </div>
+          <video #remoteVideo autoplay class="screen-video"></video>
+        </div>
+      </div>
+
+      <div class="chat-area">
+        <div class="chat-header">
+          <h4>💬 Chat en Vivo</h4>
+        </div>
+
+        <div class="chat-messages" #chatMessagesPortal>
+          <div
+            *ngFor="let msg of chatMessages"
+            class="chat-message"
+            [class.own-message]="msg.fromSelf">
+            <div class="message-content">
+              <span class="message-user">{{msg.display_name || (msg.fromSelf ? 'Tú' : 'Usuario ' + msg.from_user?.slice(-4))}}:</span>
+              <span class="message-text">{{msg.message}}</span>
+            </div>
+            <span class="message-time">{{formatTime(msg.timestamp)}}</span>
+          </div>
+
+          <div *ngIf="chatMessages.length === 0" class="no-messages">
+            <p>💭 No hay mensajes aún. ¡Sé el primero en escribir!</p>
+          </div>
+        </div>
+
+        <div class="chat-input">
+          <input
+            [(ngModel)]="chatMessage"
+            (keyup.enter)="sendChatMessage()"
+            placeholder="Escribe un mensaje..."
+            class="input chat-input-field"
+            maxlength="200">
+          <button
+            (click)="sendChatMessage()"
+            [disabled]="!chatMessage.trim()"
+            class="btn-chat">
+            📤
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="error">
+    ⚠️ {{error}}
+    <button (click)="error = ''" class="close-error">✖️</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>{{loadingMessage}}</p>
+  </div>
+</div>
